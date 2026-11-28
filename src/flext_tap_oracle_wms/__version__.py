@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Package version and metadata for flext-tap-oracle-wms.
 
 Subclass of ``FlextVersion`` — overrides only ``_metadata``.

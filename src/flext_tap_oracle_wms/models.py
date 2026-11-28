@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Pydantic models used by Oracle WMS tap compatibility layers.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
