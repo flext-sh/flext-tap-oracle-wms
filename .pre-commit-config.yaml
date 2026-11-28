@@ -19,7 +19,7 @@ repos:
         always_run: true
         stages: [pre-commit]
 
-      - id: flext-pre-commit-check
+      - id: flext-pre-commit-check-primary
         name: make check
         language: system
         entry: >-
