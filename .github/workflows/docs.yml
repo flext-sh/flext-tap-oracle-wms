@@ -12,7 +12,7 @@ name: Docs
       - "pyproject.toml"
 
       - ".github/workflows/docs.yml"
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 permissions: {}
 
@@ -28,7 +28,7 @@ jobs:
       group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
     # packages: read only for distributions declared in codegen
-    # ci_package_registry_read: make gen/check resolve their GitHub Packages.
+    # ci_package_registry_read: make check resolves their GitHub Packages.
     permissions:
       contents: read
     # Why: GitHub-hosted runners share egress IPs, so the unauthenticated
@@ -53,9 +53,11 @@ jobs:
           fetch-depth: 0
       - name: Pin flext-tap-oracle-wms at the tested commit
         working-directory: .
+        env:
+          TESTED_REF: ${{ github.sha }}
         run: |
           set -eu
-          git -C "flext-tap-oracle-wms" fetch --no-tags origin "${{ github.sha }}"
+          git -C "flext-tap-oracle-wms" fetch --no-tags origin "${TESTED_REF}"
           git -C "flext-tap-oracle-wms" checkout --detach FETCH_HEAD
 
       # Why: a cold runner re-downloaded every locked Mise tool
@@ -123,15 +125,15 @@ jobs:
           key: ${{ steps.tool-cache.outputs.cache-primary-key }}
 
 
-      - name: Generate documentation
-        run: make gen
-
       - name: Build site
         run: make build
 
-      # One check per run, on the tree the site was built from.
-      - name: Check documentation and projections
-        run: make check
+      # One check per run, on the tree the site was built from. The primary
+      # phase is the only checker phase CI runs; the complete phase is the
+      # operator-reserved on-demand local form and is never a CI step
+      # (operator 2026-12-01).
+      - name: Check documentation sources
+        run: make check CHECK_PHASE=primary
 
       # The site artifact exists only to feed deploy on main; an integration
       # push proves the build and uploads nothing.
@@ -166,7 +168,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: docs-reports
-          # Structured docs reports only — omit raw docs log trees that may carry
+          # Structured docs and check reports only — omit raw log trees that may carry
           # env-derived secrets from lifecycle commands.
           path: |
             flext-tap-oracle-wms/.reports/**/audit-summary.json
@@ -177,6 +179,8 @@ jobs:
             flext-tap-oracle-wms/apps/*/.reports/**/audit-report.md
             flext-tap-oracle-wms/apps/*/.reports/**/validate-summary.json
             flext-tap-oracle-wms/apps/*/.reports/**/validate-report.md
+            flext-tap-oracle-wms/.reports/gates/**/check/**/*.sarif
+            flext-tap-oracle-wms/.reports/gates/**/check/**/*.md
           if-no-files-found: error
           # The allowlisted reports live under hidden .reports directories.
           # upload-artifact excludes hidden paths unless this is explicit.
