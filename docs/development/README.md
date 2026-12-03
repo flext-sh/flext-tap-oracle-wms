@@ -23,8 +23,6 @@ verbs, from the repository root. `make help` prints the current interface.
 
 ```bash
 make setup
-make fix
-make fmt
 make check
 make tests
 ```
