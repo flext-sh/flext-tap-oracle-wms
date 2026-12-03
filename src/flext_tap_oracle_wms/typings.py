@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Tap Oracle WMS Types — MRO composition of parent type namespaces.
 
 Singer protocol types come from the inherited ``t.Meltano.*`` namespace.
