@@ -31,6 +31,7 @@ class TestsFlextTapOracleWmsTap:
         """Tap stores validated settings and builds from a typed catalog."""
         tap = FlextTapOracleWms.from_settings(sample_config, catalog=sample_catalog)
         tm.that(tap.name, eq="flext-tap-oracle-wms")
+        tm.that(tap.catalog["inventory"].schema.type, eq="object")
 
     @staticmethod
     def test_tap_initialization_normalizes_settings(
