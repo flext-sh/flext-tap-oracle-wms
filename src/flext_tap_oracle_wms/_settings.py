@@ -10,13 +10,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from pydantic_settings import SettingsConfigDict
-
 import re
 from collections.abc import Mapping, Sequence
 from typing import Annotated
 
 from flext_core import FlextSettings, m, u
+from pydantic_settings import SettingsConfigDict
 from typing_extensions import TypeForm
 
 _ISO_DATE_RE = re.compile(
