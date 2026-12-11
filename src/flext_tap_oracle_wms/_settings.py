@@ -15,6 +15,7 @@ from collections.abc import Mapping, Sequence
 from typing import Annotated
 
 from flext_core import FlextSettings, m, u
+from pydantic_settings import SettingsConfigDict
 from typing_extensions import TypeForm
 
 _ISO_DATE_RE = re.compile(
@@ -25,7 +26,7 @@ _ISO_DATE_RE = re.compile(
 class FlextTapOracleWmsSettings(FlextSettings):
     """Oracle WMS Singer tap settings; fields under ``settings.TapOracleWms.*``."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_TAP_ORACLE_WMS_",
         env_nested_delimiter="__",
         extra="ignore",
