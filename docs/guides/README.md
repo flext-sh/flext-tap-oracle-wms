@@ -14,6 +14,7 @@ sourced from code and docstrings.
 - [Development](development.md)
 - [Engine](engine.md)
 - [Getting started](getting-started.md)
+- [Lazy adapter pattern](lazy-adapter-pattern.md)
 - [Make commands](make-commands.md)
 - [Migration to v0.13.0](migration-to-v0.13.0.md)
 - [Onboarding](onboarding.md)

@@ -1,108 +1,16 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/onboarding.md`; adjust that workspace source, never this member projection. -->
+<!-- Projection digest: sha256:5ae7e828de9028a265dbbdc70971db78f3f2b97ad8de3cabd08d1d8d63e88e74; a hand edit fails make check. -->
 
 # flext-tap-oracle-wms - Onboarding
 
-> Project profile: `flext-tap-oracle-wms`
-
 <!-- TOC START -->
-
-- [Resolve authority](#resolve-authority)
-- [Prepare and discover](#prepare-and-discover)
-- [Establish the baseline](#establish-the-baseline)
-- [Change safely](#change-safely)
-- [Generated surfaces](#generated-surfaces)
-- [Command grammar](#command-grammar)
-- [Related guides](#related-guides)
 
 <!-- TOC END -->
 
-Use this sequence before changing any FLEXT package. All actions start at the workspace
-root.
+> Project profile: `flext-tap-oracle-wms`
 
-## Resolve authority
+This guide is maintained once in the FLEXT workspace and is not copied into members.
+Read it on the branch this project integrates on:
 
-Read, in order:
-
-1. the universal authority named by the
-   exact context router (`.agents/skills/flext-context-routing/SKILL.md`);
-2. the workspace root law (`AGENTS.md`) and exact local
-   FLEXT law (`.agents/skills/flext-law/SKILL.md`);
-3. the nearest package `AGENTS.md`;
-4. the active Bead and its current evidence.
-
-Confirm the package's canonical config, settings, public API, and owned `c`, `t`, `p`,
-`m`, and `u` surfaces before adding or moving a symbol.
-
-Record the engineering conformance review
-before implementation: existing owner/helper reuse, domain and public namespace,
-MRO order, declaration/behavior separation, explicit DI, inward dependencies,
-complete consumer cutover, and runtime/fixed-point evidence.
-
-## Prepare and discover
-
-```bash
-make setup
-make help
-```
-
-The workspace virtual environment and root dispatcher are the only command surface.
-Never enter a member directory to run a parallel tool command.
-
-## Establish the baseline
-
-```bash
-make gen
-make fix
-make fmt
-make check
-make tests
-make gen
-```
-
-Tests run only through the retained Testmon cache. Apply the root
-connectivity prerequisite contract (`AGENTS.md`):
-availability skips are unmet prerequisites, not successful runtime validation.
-Warnings, empty collection, missing tools, and suppressed failures remain explicit.
-
-## Change safely
-
-- Use semantic refactoring automation for hierarchy discovery and rewiring.
-- Place declarations at their canonical `c`, `t`, `p`, or `m` owner; reusable behavior
-  belongs in `u`, bases, or services under the linked FLEXT responsibility map.
-- Exercise only public facades with `tm`, the unified `conftest.py`, and typed shared
-  fixtures.
-- Do not use mocks, fakes, stubs, patching, monkeypatch mutation, private construction,
-  or hardcoded project values.
-- Remove the old owner after every consumer is rewired; leave no compatibility path or
-  duplicate registry.
-
-## Generated surfaces
-
-Change the source owner, then regenerate and prove the fixed point:
-
-```bash
-make gen
-make mod
-make gen
-make gen
-```
-
-Generated member guides identify their root source and exact regeneration rule. Never
-edit those projections by hand.
-
-## Command grammar
-
-Do not add project, file, pattern, phase, fix, or changed-only selectors to the standard
-verbs. If `make help` does not expose a required workflow, repair its canonical Make
-owner before continuing.
-
-## Related guides
-
-- Getting started
-- Development
-- Configuration
-- Testing
-- Using flext-core
-- Using flext-cli
-- Using flext-tests
+[Onboarding](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/onboarding.md)
