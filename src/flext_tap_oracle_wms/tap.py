@@ -244,18 +244,9 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
                     metadata_entries=FlextTapOracleWms._metadata_entries(s_dict),
                 ),
             )
-<<<<<<< HEAD
-        catalog = m.Meltano.SingerCatalog(
-            streams=tuple(
-                m.Meltano.SingerCatalogEntry.model_validate(entry, from_attributes=True)
-                for entry in stream_entries
-            )
-        )
-=======
         catalog = m.Meltano.SingerCatalog.model_validate({
             "streams": tuple(stream_entries),
         })
->>>>>>> origin/0.12.0-dev
         dumped_catalog = catalog.model_dump(
             by_alias=True,
             exclude_none=True,
@@ -365,19 +356,7 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
                 ),
             )
         return r[p.Meltano.SingerCatalog].ok(
-<<<<<<< HEAD
-            m.Meltano.SingerCatalog(
-                type=c.Meltano.SingerMessageType.CATALOG,
-                streams=tuple(
-                    m.Meltano.SingerCatalogEntry.model_validate(
-                        stream, from_attributes=True
-                    )
-                    for stream in streams
-                ),
-            ),
-=======
             m.Meltano.SingerCatalog.model_validate({"streams": tuple(streams)}),
->>>>>>> origin/0.12.0-dev
         )
 
     @override
