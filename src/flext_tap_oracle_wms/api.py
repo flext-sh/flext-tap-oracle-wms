@@ -12,6 +12,7 @@ from __future__ import annotations
 from typing import Annotated, override
 
 from flext_meltano import FlextMeltanoSingerTapAdapter, FlextMeltanoTapServiceBase
+from flext_meltano.services import FlextMeltanoDeclarativeTap
 
 from flext_tap_oracle_wms import FlextTapOracleWms, m, p, t, u
 
@@ -31,9 +32,9 @@ class FlextTapOracleWmsService(FlextMeltanoTapServiceBase):
     ) -> p.Meltano.SingerTapInstance:
         """Create the internal tap runtime backed by Singer SDK.
 
-        Built config-free (``validate_config=False``) so the flat Singer CLI
-        (``get_singer_command``) parses and validates ``--config`` itself instead
-        of crashing at construction when no config is pre-supplied.
+        With no explicit settings, the class-based Singer command parses its
+        options before constructing the tap. Metadata commands need no WMS
+        configuration or discovery.
 
         Args:
             settings: Settings mapping or model to seed the tap config, or None
@@ -43,13 +44,11 @@ class FlextTapOracleWmsService(FlextMeltanoTapServiceBase):
             The resulting ``p.Meltano.SingerTapInstance``.
 
         """
-        raw_config: t.JsonDict | None = None
-        if settings is not None:
-            raw_config = u.json_dict_adapter().validate_python(
-                settings.model_dump()
-                if isinstance(settings, p.HasModelDump)
-                else settings,
-            )
+        if settings is None:
+            return FlextMeltanoDeclarativeTap.Instance(FlextTapOracleWms)
+        raw_config = u.json_dict_adapter().validate_python(
+            settings.model_dump() if isinstance(settings, p.HasModelDump) else settings,
+        )
         return FlextMeltanoSingerTapAdapter(
             FlextTapOracleWms(config=raw_config, validate_config=False),
         )
