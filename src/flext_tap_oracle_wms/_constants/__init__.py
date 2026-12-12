@@ -16,17 +16,10 @@ if TYPE_CHECKING:
     from flext_tap_oracle_wms._constants.values import FlextTapOracleWmsConstantsValues
 
 
-__all__: tuple[str, ...] = (
-    "FlextTapOracleWmsConstantsBase",
-    "FlextTapOracleWmsConstantsValues",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleWmsConstantsBase": ".base",
+    "FlextTapOracleWmsConstantsValues": ".values",
+}
+__all__ = ("FlextTapOracleWmsConstantsBase", "FlextTapOracleWmsConstantsValues")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleWmsConstantsBase": ".base",
-        "FlextTapOracleWmsConstantsValues": ".values",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -36,7 +36,29 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "ExamplesFlextTapOracleWmsConstants": ".constants",
+    "ExamplesFlextTapOracleWmsModels": ".models",
+    "ExamplesFlextTapOracleWmsProtocols": ".protocols",
+    "ExamplesFlextTapOracleWmsTypes": ".typings",
+    "ExamplesFlextTapOracleWmsUtilities": ".utilities",
+    "c": "flext_tap_oracle_wms",
+    "config": "flext_tap_oracle_wms",
+    "d": "flext_tap_oracle_wms",
+    "e": "flext_oracle_wms",
+    "h": "flext_tap_oracle_wms",
+    "m": "flext_tap_oracle_wms",
+    "main": "flext_tap_oracle_wms",
+    "p": "flext_tap_oracle_wms",
+    "r": "flext_tap_oracle_wms",
+    "s": "flext_meltano",
+    "settings": "flext_tap_oracle_wms",
+    "t": "flext_tap_oracle_wms",
+    "tap_oracle_wms": "flext_tap_oracle_wms",
+    "u": ".utilities",
+    "x": "flext_tap_oracle_wms",
+}
+__all__ = (
     "ExamplesFlextTapOracleWmsConstants",
     "ExamplesFlextTapOracleWmsModels",
     "ExamplesFlextTapOracleWmsProtocols",
@@ -59,30 +81,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "ExamplesFlextTapOracleWmsConstants": ".constants",
-        "ExamplesFlextTapOracleWmsModels": ".models",
-        "ExamplesFlextTapOracleWmsProtocols": ".protocols",
-        "ExamplesFlextTapOracleWmsTypes": ".typings",
-        "ExamplesFlextTapOracleWmsUtilities": ".utilities",
-        "c": "flext_tap_oracle_wms",
-        "config": "flext_tap_oracle_wms",
-        "d": "flext_tap_oracle_wms",
-        "e": "flext_oracle_wms",
-        "h": "flext_tap_oracle_wms",
-        "m": "flext_tap_oracle_wms",
-        "main": "flext_tap_oracle_wms",
-        "p": "flext_tap_oracle_wms",
-        "r": "flext_tap_oracle_wms",
-        "s": "flext_meltano",
-        "settings": "flext_tap_oracle_wms",
-        "t": "flext_tap_oracle_wms",
-        "tap_oracle_wms": "flext_tap_oracle_wms",
-        "u": ".utilities",
-        "x": "flext_tap_oracle_wms",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
