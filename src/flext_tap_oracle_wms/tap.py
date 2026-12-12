@@ -75,7 +75,9 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
             The resulting ``FlextTapOracleWms``.
 
         """
-        catalog_arg = None if catalog is None else catalog.model_dump(mode="json")
+        catalog_arg = (
+            None if catalog is None else catalog.model_dump(by_alias=True, mode="json")
+        )
         return cls(
             config=settings.TapOracleWms.model_dump(mode="json"),
             catalog=catalog_arg,
@@ -105,7 +107,7 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
             e.ConfigurationError: If Invalid catalog_dict format.
 
         """
-        raw_catalog_dict: t.JsonMapping = getattr(super(), "catalog_dict", {})
+        raw_catalog_dict: t.JsonMapping = super().catalog_dict
         try:
             validated_catalog = (
                 t.TapOracleWms.CONTAINER_VALUE_MAP_ADAPTER.validate_python(
@@ -218,7 +220,7 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
             update={
                 "tap_stream_id": str(s_dict.get("tap_stream_id", "")),
                 c.ProcessingMode.STREAM: stream_name,
-                "metadata": metadata_entries,
+                "metadata": tuple(metadata_entries),
             },
         )
         return updated
@@ -242,12 +244,18 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
                     metadata_entries=FlextTapOracleWms._metadata_entries(s_dict),
                 ),
             )
+<<<<<<< HEAD
         catalog = m.Meltano.SingerCatalog(
             streams=tuple(
                 m.Meltano.SingerCatalogEntry.model_validate(entry, from_attributes=True)
                 for entry in stream_entries
             )
         )
+=======
+        catalog = m.Meltano.SingerCatalog.model_validate({
+            "streams": tuple(stream_entries),
+        })
+>>>>>>> origin/0.12.0-dev
         dumped_catalog = catalog.model_dump(
             by_alias=True,
             exclude_none=True,
@@ -343,7 +351,7 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
             streams.append(
                 entry_result.value.model_copy(
                     update={
-                        "metadata": [
+                        "metadata": (
                             m.Meltano.SingerCatalogMetadata(
                                 breadcrumb=(),
                                 metadata={
@@ -352,11 +360,12 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
                                     "table-key-properties": ["id"],
                                 },
                             ),
-                        ],
+                        ),
                     },
                 ),
             )
         return r[p.Meltano.SingerCatalog].ok(
+<<<<<<< HEAD
             m.Meltano.SingerCatalog(
                 type=c.Meltano.SingerMessageType.CATALOG,
                 streams=tuple(
@@ -366,6 +375,9 @@ class FlextTapOracleWms(m.Meltano.SingerTapBase):
                     for stream in streams
                 ),
             ),
+=======
+            m.Meltano.SingerCatalog.model_validate({"streams": tuple(streams)}),
+>>>>>>> origin/0.12.0-dev
         )
 
     @override
