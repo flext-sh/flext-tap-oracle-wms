@@ -17,12 +17,9 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = ("FlextTapOracleWmsUtilitiesConversion",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleWmsUtilitiesConversion": ".mapping",
+}
+__all__ = ("FlextTapOracleWmsUtilitiesConversion",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapOracleWmsUtilitiesConversion": ".mapping"},
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleWmsUtilitiesConversion",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

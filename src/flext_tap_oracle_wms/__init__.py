@@ -39,7 +39,43 @@ if TYPE_CHECKING:
     from flext_tap_oracle_wms.utilities import FlextTapOracleWmsUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleWms": ".tap",
+    "FlextTapOracleWmsConfig": "._config",
+    "FlextTapOracleWmsConstants": ".constants",
+    "FlextTapOracleWmsModels": ".models",
+    "FlextTapOracleWmsProtocols": ".protocols",
+    "FlextTapOracleWmsService": ".api",
+    "FlextTapOracleWmsSettings": "._settings",
+    "FlextTapOracleWmsStreams": ".streams",
+    "FlextTapOracleWmsTypes": ".typings",
+    "FlextTapOracleWmsUtilities": ".utilities",
+    "FlextTapOracleWmsVersion": ".__version__",
+    "__author__": ".__version__",
+    "__author_email__": ".__version__",
+    "__description__": ".__version__",
+    "__license__": ".__version__",
+    "__title__": ".__version__",
+    "__url__": ".__version__",
+    "__version__": ".__version__",
+    "__version_info__": ".__version__",
+    "c": ".constants",
+    "config": "._config",
+    "d": "flext_meltano",
+    "e": "flext_oracle_wms",
+    "h": "flext_meltano",
+    "m": ".models",
+    "main": ".cli",
+    "p": ".protocols",
+    "r": "flext_meltano",
+    "s": "flext_meltano",
+    "settings": "._settings",
+    "t": ".typings",
+    "tap_oracle_wms": ".api",
+    "u": ".utilities",
+    "x": "flext_meltano",
+}
+__all__ = (
     "FlextTapOracleWms",
     "FlextTapOracleWmsConfig",
     "FlextTapOracleWmsConstants",
@@ -76,46 +112,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleWms": ".tap",
-        "FlextTapOracleWmsConfig": "._config",
-        "FlextTapOracleWmsConstants": ".constants",
-        "FlextTapOracleWmsModels": ".models",
-        "FlextTapOracleWmsProtocols": ".protocols",
-        "FlextTapOracleWmsService": ".api",
-        "FlextTapOracleWmsSettings": "._settings",
-        "FlextTapOracleWmsStreams": ".streams",
-        "FlextTapOracleWmsTypes": ".typings",
-        "FlextTapOracleWmsUtilities": ".utilities",
-        "FlextTapOracleWmsVersion": ".__version__",
-        "__author__": ".__version__",
-        "__author_email__": ".__version__",
-        "__description__": ".__version__",
-        "__license__": ".__version__",
-        "__title__": ".__version__",
-        "__url__": ".__version__",
-        "__version_info__": ".__version__",
-        "c": ".constants",
-        "config": "._config",
-        "d": "flext_meltano",
-        "e": "flext_oracle_wms",
-        "h": "flext_meltano",
-        "m": ".models",
-        "main": ".cli",
-        "p": ".protocols",
-        "r": "flext_meltano",
-        "s": "flext_meltano",
-        "settings": "._settings",
-        "t": ".typings",
-        "tap_oracle_wms": ".api",
-        "u": ".utilities",
-        "x": "flext_meltano",
-    },
-    public_exports=__all__,
-)
-
-if not TYPE_CHECKING:
-    from flext_tap_oracle_wms.__version__ import __version__
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
