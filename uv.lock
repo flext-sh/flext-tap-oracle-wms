@@ -588,6 +588,7 @@ dependencies = [
     { name = "flext-core" },
     { name = "flext-meltano" },
     { name = "flext-oracle-wms" },
+    { name = "pydantic-settings" },
     { name = "singer-sdk" },
     { name = "typing-extensions" },
 ]
@@ -660,6 +661,7 @@ requires-dist = [
     { name = "flext-core", git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev" },
     { name = "flext-meltano", git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev" },
     { name = "flext-oracle-wms", git = "https://github.com/flext-sh/flext-oracle-wms.git?rev=0.12.0-dev" },
+    { name = "pydantic-settings" },
     { name = "singer-sdk", specifier = ">=0.54.8" },
     { name = "typing-extensions", specifier = ">=4.16.0" },
 ]
