@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_tap_oracle_wms._protocols.base import FlextTapOracleWmsProtocolsBase
 
 
-__all__: tuple[str, ...] = ("FlextTapOracleWmsProtocolsBase",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleWmsProtocolsBase": ".base",
+}
+__all__ = ("FlextTapOracleWmsProtocolsBase",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapOracleWmsProtocolsBase": ".base"},
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleWmsProtocolsBase",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

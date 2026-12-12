@@ -19,15 +19,15 @@
   Typed
 - Project class: `integration`
 - Keywords: `data-extraction`, `enterprise`, `etl`, `flext`, `singer`, `tap`, `typed`
-- Main facades: `FlextTapOracleWms`, `FlextTapOracleWmsConfig`,
-  `FlextTapOracleWmsConstants`, `FlextTapOracleWmsModels`, `FlextTapOracleWmsProtocols`,
-  `FlextTapOracleWmsService`, `FlextTapOracleWmsSettings`, `FlextTapOracleWmsStreams`
+- Main facades: `FlextTapOracleWmsVersion`, `FlextTapOracleWmsConfig`,
+  `FlextTapOracleWmsSettings`, `FlextTapOracleWmsService`, `FlextTapOracleWmsConstants`,
+  `FlextTapOracleWmsModels`, `FlextTapOracleWmsProtocols`, `FlextTapOracleWmsStreams`
   (+3 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTapOracleWms`, `FlextTapOracleWmsConfig`,
-  `FlextTapOracleWmsConstants`, `FlextTapOracleWmsModels`, `FlextTapOracleWmsProtocols`,
-  `FlextTapOracleWmsService`, `FlextTapOracleWmsSettings`, `FlextTapOracleWmsStreams`,
-  `FlextTapOracleWmsTypes`, `FlextTapOracleWmsUtilities` (+5 more)
+- Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `s`, `x`, `e`
+- Public symbol exports: `FlextTapOracleWmsVersion`, `FlextTapOracleWmsConfig`,
+  `config`, `FlextTapOracleWmsSettings`, `settings`, `FlextTapOracleWmsService`,
+  `tap_oracle_wms`, `main`, `FlextTapOracleWmsConstants`, `FlextTapOracleWmsModels` (+5
+  more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 
