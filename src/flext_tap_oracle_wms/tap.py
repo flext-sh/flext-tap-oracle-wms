@@ -11,11 +11,13 @@ from collections.abc import Mapping, MutableSequence, Sequence
 from pathlib import Path
 from typing import ClassVar, override
 
+import flext_meltano
 from flext_oracle_wms import FlextOracleWmsSettings, FlextOracleWmsUtilities
 
 from flext_tap_oracle_wms import (
     FlextTapOracleWmsSettings,
     FlextTapOracleWmsStreams,
+    __version__,
     c,
     e,
     m,
@@ -24,10 +26,9 @@ from flext_tap_oracle_wms import (
     t,
     u,
 )
-from flext_tap_oracle_wms.__version__ import __version__
 
 
-class FlextTapOracleWms(m.Meltano.SingerTapBase):
+class FlextTapOracleWms(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
     """Singer-compatible tap implementation backed by flext_oracle_wms."""
 
     name = "flext-tap-oracle-wms"
