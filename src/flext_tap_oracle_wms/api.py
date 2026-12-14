@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated, override
+from typing import TYPE_CHECKING, Annotated, override
 
 from flext_meltano import FlextMeltanoSingerTapAdapter, FlextMeltanoTapServiceBase
 from flext_meltano.services import FlextMeltanoDeclarativeTap
@@ -54,7 +54,23 @@ class FlextTapOracleWmsService(FlextMeltanoTapServiceBase):
         )
 
 
-tap_oracle_wms: FlextTapOracleWmsService = FlextTapOracleWmsService.fetch_global()
-"""Shared service for creating Oracle WMS Singer tap instances."""
+if TYPE_CHECKING:
+    tap_oracle_wms: FlextTapOracleWmsService
+
+
+def __getattr__(name: str) -> FlextTapOracleWmsService:
+    """Resolve the tap_oracle_wms singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "tap_oracle_wms":
+        return FlextTapOracleWmsService.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapOracleWmsService", "tap_oracle_wms"]

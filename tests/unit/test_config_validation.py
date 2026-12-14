@@ -12,7 +12,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import FlextTapOracleWmsSettings, TestsFlextTapOracleWmsHelpers, c, tm, u
+import flext_infra
+
+from tests import FlextTapOracleWmsSettings, TestsFlextTapOracleWmsHelpers, c, tm
 
 
 class TestsFlextTapOracleWmsConfigValidation(TestsFlextTapOracleWmsHelpers):
@@ -63,7 +65,7 @@ class TestsFlextTapOracleWmsConfigValidation(TestsFlextTapOracleWmsHelpers):
     @staticmethod
     def test_invalid_date_rejected() -> None:
         """Test namespace validator rejects non-ISO date values."""
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             FlextTapOracleWmsSettings.model_validate({
                 "TapOracleWms": {
                     "base_url": "https://wms.example.com",
@@ -143,4 +145,4 @@ class TestsFlextTapOracleWmsConfigValidation(TestsFlextTapOracleWmsHelpers):
 
 
 if __name__ == "__main__":
-    u.Tests.main([__file__, "-v"])
+    flext_infra.FlextInfraTestRunner.nodes.main([__file__, "-v"])

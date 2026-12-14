@@ -13,7 +13,9 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from tests import FlextTapOracleWmsSettings, TestsFlextTapOracleWmsHelpers, c, tm, u
+import flext_infra
+
+from tests import FlextTapOracleWmsSettings, TestsFlextTapOracleWmsHelpers, c, tm
 
 
 class TestsFlextTapOracleWmsConfig(TestsFlextTapOracleWmsHelpers):
@@ -90,10 +92,14 @@ class TestsFlextTapOracleWmsConfig(TestsFlextTapOracleWmsHelpers):
         config_bare = self._tap_settings({"base_url": "wms.example.com"})
         tm.that(config_bare.TapOracleWms.base_url, eq="wms.example.com")
 
-    @c.Tests.MARK.parametrize("field", ["include_entities", "exclude_entities"])
+    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+        "field", ["include_entities", "exclude_entities"]
+    )
     def test_entity_list_validation(self, field: str) -> None:
         """Test entity list validation rejects duplicates at construction."""
-        with u.Tests.raises(c.ValidationError) as exc_info:
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            c.ValidationError
+        ) as exc_info:
             self._tap_settings({field: ["inventory", "orders", "inventory"]})
         tm.that(str(exc_info.value), has="contains duplicates")
 
@@ -104,14 +110,16 @@ class TestsFlextTapOracleWmsConfig(TestsFlextTapOracleWmsHelpers):
             "end_date": "2024-12-31T23:59:59Z",
         })
         tm.that(settings.TapOracleWms.start_date, eq="2024-01-01T00:00:00Z")
-        with u.Tests.raises(c.ValidationError) as exc_info:
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            c.ValidationError
+        ) as exc_info:
             self._tap_settings({"start_date": "01/01/2024"})
         tm.that(str(exc_info.value), has="Invalid date format")
 
     @staticmethod
     def test_numeric_validation() -> None:
         """Test numeric field validation."""
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             FlextTapOracleWmsSettings.model_validate({
                 "TapOracleWms": {
                     "base_url": "https://wms.example.com",
@@ -120,7 +128,7 @@ class TestsFlextTapOracleWmsConfig(TestsFlextTapOracleWmsHelpers):
                     "page_size": 0,
                 },
             })
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             FlextTapOracleWmsSettings.model_validate({
                 "TapOracleWms": {
                     "base_url": "https://wms.example.com",

@@ -16,6 +16,8 @@ import time
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 
+import flext_infra
+
 from flext_tap_oracle_wms import FlextTapOracleWms, FlextTapOracleWmsSettings
 from tests import TestsFlextTapOracleWmsHelpers, c, tm, u
 
@@ -26,7 +28,7 @@ _MIN_AVG_PROPERTIES = 3
 _MIN_DISCOVERY_RATE = 0.1
 
 
-@c.Tests.MARK.e2e
+@flext_infra.FlextInfraTestRunner.nodes.mark.e2e
 class TestsFlextTapOracleWmsE2e(TestsFlextTapOracleWmsHelpers):
     """Complete End-to-End tests with REAL Oracle WMS data extraction."""
 
@@ -118,7 +120,7 @@ class TestsFlextTapOracleWmsE2e(TestsFlextTapOracleWmsHelpers):
             None,
         )
         if full_table_entry is None:
-            u.Tests.skip("No full table streams found")
+            flext_infra.FlextInfraTestRunner.nodes.skip("No full table streams found")
         stream = self._stream(tap_instance, full_table_entry)
         params = stream.build_operation_kwargs(page=1, context=None)
         if "ordering" in params:

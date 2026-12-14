@@ -8,17 +8,18 @@ from __future__ import annotations
 
 import time
 
+import flext_infra
 import psutil
 
 from flext_tap_oracle_wms import FlextTapOracleWms, FlextTapOracleWmsSettings
-from tests import TestsFlextTapOracleWmsHelpers, c, t, tm, u
+from tests import TestsFlextTapOracleWmsHelpers, t, tm
 
 _MAX_DISCOVERY_SECONDS = 10.0
 _LARGE_EXTRACTION_SAMPLE_LIMIT = 999
 _MAX_MEMORY_INCREASE_MB = 100
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def performance_config(
     real_config: FlextTapOracleWmsSettings,
 ) -> FlextTapOracleWmsSettings:
@@ -37,7 +38,7 @@ def performance_config(
     return FlextTapOracleWmsSettings.model_validate({"TapOracleWms": base})
 
 
-@u.Tests.fixture
+@flext_infra.FlextInfraTestRunner.nodes.fixture
 def tap(performance_config: FlextTapOracleWmsSettings) -> FlextTapOracleWms:
     """Create tap instance for performance testing.
 
@@ -48,7 +49,7 @@ def tap(performance_config: FlextTapOracleWmsSettings) -> FlextTapOracleWms:
     return FlextTapOracleWms.from_settings(performance_config)
 
 
-@c.Tests.MARK.performance
+@flext_infra.FlextInfraTestRunner.nodes.mark.performance
 class TestsFlextTapOracleWmsExtractionPerformance(TestsFlextTapOracleWmsHelpers):
     """Test data extraction performance."""
 
@@ -82,4 +83,10 @@ class TestsFlextTapOracleWmsExtractionPerformance(TestsFlextTapOracleWmsHelpers)
 
 
 if __name__ == "__main__":
-    u.Tests.main([__file__, "-v", "-s", "-m", "performance"])
+    flext_infra.FlextInfraTestRunner.nodes.main([
+        __file__,
+        "-v",
+        "-s",
+        "-m",
+        "performance",
+    ])
