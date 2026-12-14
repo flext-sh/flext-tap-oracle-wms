@@ -12,7 +12,9 @@ from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING, override
 
-from flext_tap_oracle_wms import c, e, m, p, r, t, u
+import flext_meltano
+
+from flext_tap_oracle_wms import c, e, p, r, t, u
 
 if TYPE_CHECKING:
     # The typed Singer schema input forms. ``t.Meltano.SingerSchema`` is a
@@ -31,7 +33,7 @@ class FlextTapOracleWmsStreams:
 
     logger = u.fetch_logger(__name__)
 
-    class WmsStream(m.Meltano.SingerStreamBase):
+    class WmsStream(flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase):
         """Dynamic stream for Oracle WMS entities.
 
         Uses flext-oracle-wms client for all data operations.
@@ -42,7 +44,7 @@ class FlextTapOracleWmsStreams:
         stream_replication_key: str | None = None
         url_base: str = ""
         # Singer SDK attributes exposed for type narrowing in tests/consumers
-        tap: m.Meltano.SingerTapBase
+        tap: flext_meltano.FlextMeltanoSingerSdk.SingerTapBase
         http_headers: t.MutableStrMapping
         authenticator: None = None
 
@@ -51,7 +53,7 @@ class FlextTapOracleWmsStreams:
         # specialize it, so the LSP override marker does not apply here.
         def __init__(
             self,
-            tap: m.Meltano.SingerTapBase,
+            tap: flext_meltano.FlextMeltanoSingerSdk.SingerTapBase,
             schema: SingerSchemaInput = None,
             name: str | None = None,
         ) -> None:
@@ -65,7 +67,7 @@ class FlextTapOracleWmsStreams:
 
             """
             schema_dict: t.JsonDict | None = self._normalize_schema(schema)
-            m.Meltano.SingerStreamBase.__init__(
+            flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase.__init__(
                 self,
                 tap=tap,
                 name=name or self.name,
