@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping, Sequence
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from flext_core import FlextSettings, m, u
 from pydantic_settings import SettingsConfigDict
@@ -157,10 +157,23 @@ class FlextTapOracleWmsSettings(FlextSettings):
     )
 
 
-settings: FlextTapOracleWmsSettings = FlextTapOracleWmsSettings.fetch_global()
-"""Pre-instantiated project settings singleton.
+if TYPE_CHECKING:
+    settings: FlextTapOracleWmsSettings
 
-Exposed as ``from flext_tap_oracle_wms import settings``.
-"""
+
+def __getattr__(name: str) -> FlextTapOracleWmsSettings:
+    """Resolve the settings singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "settings":
+        return FlextTapOracleWmsSettings.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapOracleWmsSettings", "settings"]
