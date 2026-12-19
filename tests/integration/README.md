@@ -308,7 +308,7 @@ tests/fixtures/integration/
 
 ```bash
 # Run integration tests (when re-enabled)
-make test-integration
+make tests TESTS=tests/integration
 
 # Run with mock server
 pytest tests/integration/ -v --mock-server

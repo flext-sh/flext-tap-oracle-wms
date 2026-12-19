@@ -127,7 +127,7 @@ dependencies.
 
 ```bash
 # Run all unit tests
-make test-unit
+make tests TESTS=tests/unit
 
 # Run with verbose output
 pytest tests/unit/ -v
@@ -264,7 +264,7 @@ def test_component_handles_network_error():
 
 ```bash
 # Generate HTML coverage report
-make test
+make tests
 open reports/coverage/index.html
 
 # Generate terminal coverage report

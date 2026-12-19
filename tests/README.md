@@ -130,7 +130,7 @@ The following test files are disabled due to external WMS dependencies:
 
 ```bash
 # Run all working unit tests
-make test-unit
+make tests TESTS=tests/unit
 
 # Run specific unit test modules
 pytest tests/unit/test_auth_comprehensive.py -v
@@ -138,10 +138,10 @@ pytest tests/unit/test_client_comprehensive.py -v
 pytest tests/unit/test_config_mapper_comprehensive.py -v
 
 # Run tests with coverage
-make test # Includes coverage reporting
+make tests # Incremental Testmon selection
 
-# Quick test execution (no coverage)
-make test-fast
+# Complete suite, run once
+make tests-full
 ```
 
 ### Test Markers
@@ -357,7 +357,7 @@ def test_config_validation_with_missing_auth_raises_error():
    ```bash
    # Fix: Clean coverage data
    make clean
-   make test
+   make tests
    ```
 
 ## Contributing to Tests
