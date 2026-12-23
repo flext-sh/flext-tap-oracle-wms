@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated, override
+from typing import Annotated, override
 
 from flext_meltano import FlextMeltanoSingerTapAdapter, FlextMeltanoTapServiceBase
 from flext_meltano.services import FlextMeltanoDeclarativeTap
@@ -54,8 +54,8 @@ class FlextTapOracleWmsService(FlextMeltanoTapServiceBase):
         )
 
 
-if TYPE_CHECKING:
-    tap_oracle_wms: FlextTapOracleWmsService
+tap_oracle_wms: FlextTapOracleWmsService
+"""The process-wide tap_oracle_wms facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextTapOracleWmsService:
