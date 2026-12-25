@@ -11,8 +11,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Annotated, override
 
-from flext_meltano import FlextMeltanoSingerTapAdapter, FlextMeltanoTapServiceBase
-from flext_meltano.services import FlextMeltanoDeclarativeTap
+from flext_meltano import (
+    FlextMeltanoDeclarativeTap,
+    FlextMeltanoSingerTapAdapter,
+    FlextMeltanoTapServiceBase,
+)
 
 from flext_tap_oracle_wms import FlextTapOracleWms, m, p, t, u
 

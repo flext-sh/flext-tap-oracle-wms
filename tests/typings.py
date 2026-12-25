@@ -11,7 +11,7 @@ from collections.abc import Mapping, Sequence
 
 from flext_tests import FlextTestsTypes
 
-from flext_tap_oracle_wms import FlextTapOracleWmsTypes
+from tests import FlextTapOracleWmsTypes
 
 
 class TestsFlextTapOracleWmsTypes(FlextTestsTypes, FlextTapOracleWmsTypes):
