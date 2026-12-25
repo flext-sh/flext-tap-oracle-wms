@@ -11,8 +11,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_tap_oracle_wms import main
-from tests import tm
+from tests import main, tm
 
 
 class TestsFlextTapOracleWmsCli:

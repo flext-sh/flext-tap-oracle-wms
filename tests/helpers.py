@@ -15,8 +15,8 @@ from collections.abc import Sequence
 from itertools import islice
 from typing import ClassVar
 
-import flext_infra
 import pytest
+from flext_infra import FlextInfraTestRunner
 
 from tests import (
     FlextTapOracleWms,
@@ -112,7 +112,7 @@ class TestsFlextTapOracleWmsHelpers:
         """Return the first discovered stream, skipping when none exist."""
         streams = self._catalog(tap).streams
         if not streams:
-            flext_infra.FlextInfraTestRunner.nodes.skip("No streams discovered")
+            FlextInfraTestRunner.nodes.skip("No streams discovered")
         return self._stream(tap, streams[0])
 
     @staticmethod
@@ -136,7 +136,7 @@ class TestsFlextTapOracleWmsHelpers:
             None,
         )
         if stream is None:
-            flext_infra.FlextInfraTestRunner.nodes.skip("No incremental streams found")
+            FlextInfraTestRunner.nodes.skip("No incremental streams found")
         params = stream.build_operation_kwargs(
             page=1,
             context={"replication_key_value": start},
@@ -159,7 +159,7 @@ class TestsFlextTapOracleWmsHelpers:
             None,
         )
         if stream is None:
-            flext_infra.FlextInfraTestRunner.nodes.skip(f"Stream {name} not available")
+            FlextInfraTestRunner.nodes.skip(f"Stream {name} not available")
         return stream
 
     @staticmethod

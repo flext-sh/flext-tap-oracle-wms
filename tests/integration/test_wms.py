@@ -13,15 +13,14 @@ from __future__ import annotations
 from collections.abc import Mapping
 from itertools import islice
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_tap_oracle_wms import FlextTapOracleWms, FlextTapOracleWmsSettings
-from tests import tm
+from tests import FlextTapOracleWms, FlextTapOracleWmsSettings, tm
 
 _RECORD_SAMPLE_LIMIT = 2
 
 
-@flext_infra.FlextInfraTestRunner.nodes.mark.integration
+@FlextInfraTestRunner.nodes.mark.integration
 class TestsFlextTapOracleWmsWms:
     """Test real Oracle WMS integration."""
 
@@ -80,7 +79,7 @@ class TestsFlextTapOracleWmsWms:
 
 
 if __name__ == "__main__":
-    flext_infra.FlextInfraTestRunner.nodes.main([
+    FlextInfraTestRunner.nodes.main([
         __file__,
         "-v",
         "-s",

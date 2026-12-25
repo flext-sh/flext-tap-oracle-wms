@@ -1,12 +1,12 @@
 # flext-tap-oracle-wms API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Package: `flext_tap_oracle_wms`
 - Version: `0.12.0`
