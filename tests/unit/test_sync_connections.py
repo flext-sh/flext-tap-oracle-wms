@@ -119,7 +119,7 @@ class TestsFlextTapOracleWmsSyncConnections:
             (
                 "/entities/inventory",
                 e.OperationError,
-                "Failed to fetch page 1 for inventory",
+                "Failed to fetch page 1 for inventory: .*returned HTTP 404",
             ),
         ],
     )

@@ -246,7 +246,7 @@ class FlextTapOracleWmsStreams:
                 if page_result.failure:
                     msg = (
                         f"Failed to fetch page {page} for {self.name}: "
-                        f"{page_result.error or ''}"
+                        f"{page_result.error}"
                     )
                     raise e.OperationError(msg)
                 records, has_more = page_result.value

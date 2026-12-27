@@ -390,6 +390,9 @@ class FlextTapOracleWms(FlextMeltanoSingerSdk.SingerTapBase):
     def execute(self, message: str | None = None) -> p.Result[bool]:
         """Run a full tap sync when no custom message is provided.
 
+        A failed discovery escapes as ``e.ConfigurationError`` and a failed page
+        request as ``e.OperationError``; neither becomes a failed result.
+
         Args:
             message: Unsupported execution message; any non-None value fails.
 
