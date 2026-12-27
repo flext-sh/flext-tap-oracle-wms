@@ -280,13 +280,13 @@ class FlextTapOracleWms(FlextMeltanoSingerSdk.SingerTapBase):
 
     @property
     def wms_client(self) -> FlextOracleWmsUtilities.OracleWms.Client:
-        """A started WMS client instance, created on first use.
+        """The WMS client of this tap, created on first use.
+
+        The client is not started: each call then closes its own connection. The
+        Singer SDK gives a tap no hook at the end of a sync to release a pool.
 
         Returns:
-            The connected ``FlextOracleWmsUtilities.OracleWms.Client``.
-
-        Raises:
-            e.ConfigurationError: If ``start_result.failure``.
+            The resulting ``FlextOracleWmsUtilities.OracleWms.Client``.
 
         """
         if self._wms_client is None:
@@ -307,12 +307,9 @@ class FlextTapOracleWms(FlextMeltanoSingerSdk.SingerTapBase):
                     "retry_attempts": self.flext_config.TapOracleWms.max_retries,
                 },
             })
-            client = FlextOracleWmsUtilities.OracleWms.Client(settings=wms_settings)
-            start_result = client.start()
-            if start_result.failure:
-                msg = start_result.error or "Failed to start Oracle WMS client"
-                raise e.ConfigurationError(msg)
-            self._wms_client = client
+            self._wms_client = FlextOracleWmsUtilities.OracleWms.Client(
+                settings=wms_settings
+            )
         return self._wms_client
 
     @staticmethod
