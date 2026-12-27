@@ -61,8 +61,9 @@ schema of the tap is `FlextTapOracleWms.config_jsonschema`.
 ## Error Handling
 
 Fallible operations return `p.Result`. A failed discovery or an invalid
-configuration raises `e.ConfigurationError`. A failed page request during extraction is
-logged and ends the stream; the sync does not fail.
+configuration raises `e.ConfigurationError`. A failed page request during extraction
+raises `e.OperationError`, which names the page, the stream and the cause, and the sync
+fails.
 
 ## Testing
 

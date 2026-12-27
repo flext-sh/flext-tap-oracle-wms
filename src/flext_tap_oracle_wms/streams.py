@@ -244,13 +244,11 @@ class FlextTapOracleWmsStreams:
                     FlextTapOracleWmsStreams.logger.exception(msg)
                     raise e.OperationError(msg) from exc
                 if page_result.failure:
-                    FlextTapOracleWmsStreams.logger.error(
-                        "Failed to fetch page %s for %s: %s",
-                        page,
-                        self.name,
-                        page_result.error or "",
+                    msg = (
+                        f"Failed to fetch page {page} for {self.name}: "
+                        f"{page_result.error}"
                     )
-                    break
+                    raise e.OperationError(msg)
                 records, has_more = page_result.value
                 yield from self._process_page_records(records, context)
                 page += 1
