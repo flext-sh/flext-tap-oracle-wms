@@ -99,29 +99,43 @@ class TestsFlextTapOracleWmsSyncConnections:
         tm.that(opened, empty=False)
         tm.that(sorted(closed.get(timeout=1) for _ in opened), eq=sorted(opened))
 
-    @pytest.mark.parametrize("refused", ["", "/entities/inventory"])
     def test_a_finished_sync_leaves_no_connection(
-        self, sample_catalog: p.Meltano.SingerCatalog, refused: str
+        self, sample_catalog: p.Meltano.SingerCatalog
     ) -> None:
         """The connections end with the sync, not with the life of the tap."""
         opened: list[str] = []
         closed: Queue[str] = Queue()
-        with self._peer(opened, closed, refused=refused) as base_url:
+        with self._peer(opened, closed) as base_url:
             tap = self._tap(base_url, sample_catalog)
             _ = tap.execute()
 
             self._all_closed(opened, closed)
             tm.that(tap.name, eq="flext-tap-oracle-wms")
 
-    def test_a_failed_sync_leaves_no_connection(
-        self, sample_catalog: p.Meltano.SingerCatalog
+    @pytest.mark.parametrize(
+        ("refused", "error", "message"),
+        [
+            ("/entities", e.ConfigurationError, "discovery failed"),
+            (
+                "/entities/inventory",
+                e.OperationError,
+                "Failed to fetch page 1 for inventory",
+            ),
+        ],
+    )
+    def test_a_failed_sync_raises_and_leaves_no_connection(
+        self,
+        sample_catalog: p.Meltano.SingerCatalog,
+        refused: str,
+        error: type[Exception],
+        message: str,
     ) -> None:
-        """A sync that raises closes its connections too."""
+        """A refused discovery or page fails the sync, which closes its connections."""
         opened: list[str] = []
         closed: Queue[str] = Queue()
-        with self._peer(opened, closed, refused="/entities") as base_url:
+        with self._peer(opened, closed, refused=refused) as base_url:
             tap = self._tap(base_url, sample_catalog)
-            with pytest.raises(e.ConfigurationError, match="discovery failed"):
+            with pytest.raises(error, match=message):
                 tap.execute()
 
             self._all_closed(opened, closed)
