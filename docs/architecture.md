@@ -36,7 +36,9 @@ The source is the authority for every signature named here.
 
 1. `FlextTapOracleWms.from_settings` lowers the typed settings into the flat Singer
    configuration.
-1. `FlextTapOracleWms.wms_client` starts the `flext-oracle-wms` client on first use.
+1. `FlextTapOracleWms.wms_client` creates the `flext-oracle-wms` client on first use.
+   The tap does not start it, so each call closes its own connection, also when the
+   sync fails.
 1. `FlextTapOracleWms.discovercatalog_typed` asks the client for its entities and
    returns a typed Singer catalog as a `p.Result`.
 1. `FlextTapOracleWms.discover_streams` builds one `WmsStream` per catalog entry.
@@ -58,9 +60,9 @@ schema of the tap is `FlextTapOracleWms.config_jsonschema`.
 
 ## Error Handling
 
-Fallible operations return `p.Result`. A failed client start or an invalid
-configuration raises `e.ConfigurationError`; a failed page request during extraction
-raises `e.OperationError`.
+Fallible operations return `p.Result`. A failed discovery or an invalid
+configuration raises `e.ConfigurationError`. A failed page request during extraction is
+logged and ends the stream; the sync does not fail.
 
 ## Testing
 
