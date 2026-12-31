@@ -11,7 +11,7 @@ from collections.abc import Mapping, MutableSequence, Sequence
 from pathlib import Path
 from typing import ClassVar, override
 
-import flext_meltano
+from flext_meltano import FlextMeltanoSingerSdk
 from flext_oracle_wms import FlextOracleWmsSettings, FlextOracleWmsUtilities
 
 from flext_tap_oracle_wms import (
@@ -28,7 +28,7 @@ from flext_tap_oracle_wms import (
 )
 
 
-class FlextTapOracleWms(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
+class FlextTapOracleWms(FlextMeltanoSingerSdk.SingerTapBase):
     """Singer-compatible tap implementation backed by flext_oracle_wms."""
 
     name = "flext-tap-oracle-wms"
@@ -280,13 +280,13 @@ class FlextTapOracleWms(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
 
     @property
     def wms_client(self) -> FlextOracleWmsUtilities.OracleWms.Client:
-        """A started WMS client instance, created on first use.
+        """The WMS client of this tap, created on first use.
+
+        The client is not started: each call then closes its own connection. The
+        Singer SDK gives a tap no hook at the end of a sync to release a pool.
 
         Returns:
-            The connected ``FlextOracleWmsUtilities.OracleWms.Client``.
-
-        Raises:
-            e.ConfigurationError: If ``start_result.failure``.
+            The resulting ``FlextOracleWmsUtilities.OracleWms.Client``.
 
         """
         if self._wms_client is None:
@@ -307,12 +307,9 @@ class FlextTapOracleWms(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
                     "retry_attempts": self.flext_config.TapOracleWms.max_retries,
                 },
             })
-            client = FlextOracleWmsUtilities.OracleWms.Client(settings=wms_settings)
-            start_result = client.start()
-            if start_result.failure:
-                msg = start_result.error or "Failed to start Oracle WMS client"
-                raise e.ConfigurationError(msg)
-            self._wms_client = client
+            self._wms_client = FlextOracleWmsUtilities.OracleWms.Client(
+                settings=wms_settings
+            )
         return self._wms_client
 
     @staticmethod
@@ -392,6 +389,9 @@ class FlextTapOracleWms(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
 
     def execute(self, message: str | None = None) -> p.Result[bool]:
         """Run a full tap sync when no custom message is provided.
+
+        A failed discovery escapes as ``e.ConfigurationError`` and a failed page
+        request as ``e.OperationError``; neither becomes a failed result.
 
         Args:
             message: Unsupported execution message; any non-None value fails.

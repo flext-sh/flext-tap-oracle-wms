@@ -14,8 +14,7 @@ from typing import TYPE_CHECKING
 import pytest
 from dotenv import load_dotenv
 
-from flext_tap_oracle_wms import FlextTapOracleWms, FlextTapOracleWmsSettings
-from tests import c, m, p
+from tests import FlextTapOracleWms, FlextTapOracleWmsSettings, c, m, p
 
 if TYPE_CHECKING:
     from collections.abc import Generator

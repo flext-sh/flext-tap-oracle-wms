@@ -9,10 +9,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_tap_oracle_wms import FlextTapOracleWms, FlextTapOracleWmsSettings
-from tests import TestsFlextTapOracleWmsHelpers, tm
+from tests import (
+    FlextTapOracleWms,
+    FlextTapOracleWmsSettings,
+    TestsFlextTapOracleWmsHelpers,
+    tm,
+)
 
 _PAGE_SAMPLE_LIMIT = 5
 _MIN_SAMPLE_RECORDS = 2
@@ -70,7 +74,7 @@ class TestsFlextTapOracleWmsWmsConnection(TestsFlextTapOracleWmsHelpers):
                 properties = stream_schema["properties"]
                 tm.that(properties, truth=True)
 
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "stream_name", ["inventory", "locations", "items"]
     )
     def test_extract_stream_data(
@@ -145,4 +149,4 @@ class TestsFlextTapOracleWmsWmsConnection(TestsFlextTapOracleWmsHelpers):
 
 
 if __name__ == "__main__":
-    flext_infra.FlextInfraTestRunner.nodes.main([__file__, "-v", "-s"])
+    FlextInfraTestRunner.nodes.main([__file__, "-v", "-s"])

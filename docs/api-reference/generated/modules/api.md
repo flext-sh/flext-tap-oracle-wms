@@ -1,10 +1,10 @@
 # flext_tap_oracle_wms.api
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 ::: flext_tap_oracle_wms.api
 

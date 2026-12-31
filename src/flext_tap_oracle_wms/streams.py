@@ -12,7 +12,7 @@ from os import PathLike
 from pathlib import Path
 from typing import TYPE_CHECKING, override
 
-import flext_meltano
+from flext_meltano import FlextMeltanoSingerSdk
 
 from flext_tap_oracle_wms import c, e, p, r, t, u
 
@@ -33,7 +33,7 @@ class FlextTapOracleWmsStreams:
 
     logger = u.fetch_logger(__name__)
 
-    class WmsStream(flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase):
+    class WmsStream(FlextMeltanoSingerSdk.SingerStreamBase):
         """Dynamic stream for Oracle WMS entities.
 
         Uses flext-oracle-wms client for all data operations.
@@ -44,7 +44,7 @@ class FlextTapOracleWmsStreams:
         stream_replication_key: str | None = None
         url_base: str = ""
         # Singer SDK attributes exposed for type narrowing in tests/consumers
-        tap: flext_meltano.FlextMeltanoSingerSdk.SingerTapBase
+        tap: FlextMeltanoSingerSdk.SingerTapBase
         http_headers: t.MutableStrMapping
         authenticator: None = None
 
@@ -53,7 +53,7 @@ class FlextTapOracleWmsStreams:
         # specialize it, so the LSP override marker does not apply here.
         def __init__(
             self,
-            tap: flext_meltano.FlextMeltanoSingerSdk.SingerTapBase,
+            tap: FlextMeltanoSingerSdk.SingerTapBase,
             schema: SingerSchemaInput = None,
             name: str | None = None,
         ) -> None:
@@ -67,7 +67,7 @@ class FlextTapOracleWmsStreams:
 
             """
             schema_dict: t.JsonDict | None = self._normalize_schema(schema)
-            flext_meltano.FlextMeltanoSingerSdk.SingerStreamBase.__init__(
+            FlextMeltanoSingerSdk.SingerStreamBase.__init__(
                 self,
                 tap=tap,
                 name=name or self.name,
@@ -244,13 +244,11 @@ class FlextTapOracleWmsStreams:
                     FlextTapOracleWmsStreams.logger.exception(msg)
                     raise e.OperationError(msg) from exc
                 if page_result.failure:
-                    FlextTapOracleWmsStreams.logger.error(
-                        "Failed to fetch page %s for %s: %s",
-                        page,
-                        self.name,
-                        page_result.error or "",
+                    msg = (
+                        f"Failed to fetch page {page} for {self.name}: "
+                        f"{page_result.error}"
                     )
-                    break
+                    raise e.OperationError(msg)
                 records, has_more = page_result.value
                 yield from self._process_page_records(records, context)
                 page += 1

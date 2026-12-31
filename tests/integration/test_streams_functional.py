@@ -11,13 +11,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-from flext_tap_oracle_wms import FlextTapOracleWmsStreams
-from tests import TestsFlextTapOracleWmsHelpers, tm, u
+from tests import FlextTapOracleWmsStreams, TestsFlextTapOracleWmsHelpers, tm, u
 
 if TYPE_CHECKING:
-    from flext_tap_oracle_wms import FlextTapOracleWms
+    from tests import FlextTapOracleWms
 
 logger = u.fetch_logger(__name__)
 
@@ -152,7 +151,7 @@ class TestsFlextTapOracleWmsStreamsFunctional(TestsFlextTapOracleWmsHelpers):
         catalog = self._catalog(real_tap_instance)
         streams = catalog.streams
         if not streams:
-            flext_infra.FlextInfraTestRunner.nodes.skip("No streams discovered")
+            FlextInfraTestRunner.nodes.skip("No streams discovered")
         test_stream = streams[0]
         stream = FlextTapOracleWmsStreams.WmsStream(
             tap=real_tap_instance,
