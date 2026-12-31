@@ -118,7 +118,6 @@ config/build-constraints.txt
 **/.eggs/
 
 # Skill validation temporary reports
-baseline.json
 report.json
 fix-report.json
 *.rej
@@ -289,6 +288,7 @@ base.mk
 __pyrefly_virtual__/
 .beads/
 .beads-credential-key
+.beads.gate.lock
 .dolt/
 .gc/
 .benchmarks/
@@ -318,6 +318,7 @@ _tmp_*/
 build/
 dist/
 node_modules/
+_vendor/
 typings/
 site/
 target/
